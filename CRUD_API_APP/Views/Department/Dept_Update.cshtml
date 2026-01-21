@@ -1,0 +1,40 @@
+﻿@model CRUD_API_APP.Models.Department
+
+<h2>Update Department</h2>
+<hr />
+@if (ViewBag.Message != null)
+{
+    <p>@ViewBag.Message</p>
+}
+<hr />
+<form asp-action="Dept_Update" method="post">
+    <label>Department ID:</label>
+    <input asp-for="Id" readonly />
+
+    <br /><br>
+
+
+    <label>Department Name:</label>
+    <input asp-for="DeptName" required />
+    
+    <br /><br />
+
+    <label>Is Active:</label>
+    <input asp-for="DeptIsActive" type="radio" value="true" checked /> Yes
+    <input asp-for="DeptIsActive" type="radio" value="false" /> No
+    
+    <br /><br />
+
+    <lable>CreatedOn: </lable>
+    <input asp-for="CreatedOn" readonly />
+    <br /><br />
+
+    <input type="submit" value="Update Department"/>
+    <br /><br />
+
+</form>
+<hr />
+<br />
+<p>
+    <a asp-action="Dept_Index">Back to Home</a>
+</p>

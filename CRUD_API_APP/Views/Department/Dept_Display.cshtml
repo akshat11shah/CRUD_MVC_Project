@@ -1,0 +1,42 @@
+﻿@model List<CRUD_API_APP.Models.Department>
+
+<h2>Departments List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th>Active</th>
+            <th>Created On</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dept in Model)
+        {
+            <tr>
+                <td>@dept.Id</td>
+                <td>@dept.DeptName</td>
+                <td>@(dept.DeptIsActive ? "Yes" : "No")</td>
+                <td>@dept.CreatedOn.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Dept_Update" asp-route-id="@dept.Id">Edit</a>
+                    <a asp-action="Dept_Delete" asp-route-id="@dept.Id">Delete</a>
+                    @* <a asp-action="Dept_IsActive" asp-all-route-data="@dept.Id" class="btn btn-secondary">Deactivate</a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<br />
+<hr />
+<br />
+@{
+    if(TempData["Message"] != null)
+    {
+        <p style="color:green; font-weight:bold;">
+            @TempData["Message"]
+        </p>
+    }
+}

@@ -1,0 +1,46 @@
+﻿@model CRUD_API_APP.Models.Department
+
+<h2>Get Department By ID</h2>
+
+@if (TempData["Message"] != null)
+{
+    <p>@TempData["Message"]</p>
+}
+
+<form asp-controller="Department" asp-action="Dept_GetById" method="get">
+    <label for="id">Enter Department Id:</label>
+    <input type="number" id="id" name="id" min="1" required />
+    <button type="submit">Search</button>
+</form>
+
+<br />
+
+@if (Model != null)
+{
+    <h3>Department Details</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <td>Department ID</td>
+            <td><input asp-for="Id" readonly /></td>
+        </tr>
+        <tr>
+            <td>Department Name</td>
+            <td><input asp-for="DeptName" readonly /></td>
+        </tr>
+        <tr>
+            <td>Is Active</td>
+            <td>
+                <input type="radio" asp-for="DeptIsActive" value="true" disabled /> Yes
+                <input type="radio" asp-for="DeptIsActive" value="false" disabled /> No
+            </td>
+        </tr>
+        <tr>
+            <td>Created On</td>
+            <td><input asp-for="CreatedOn" readonly /></td>
+        </tr>
+    </table>
+
+    <br />
+}
+
+<a asp-controller="Department" asp-action="Dept_Index">Back to Department Page</a>

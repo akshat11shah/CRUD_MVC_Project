@@ -1,0 +1,34 @@
+﻿@model CRUD_API_APP.Models.Department
+
+<h2>Add Department</h2>
+
+<form asp-action="Dept_Add" method="post">
+    <label>Department Name:</label>
+    <input asp-for="DeptName" required />
+    <br /><br />
+
+    <label>Is Active:</label>
+    <input asp-for="DeptIsActive" type="radio" value="true" checked /> Yes
+    <input asp-for="DeptIsActive" type="radio" value="false" /> No
+    <br /><br />
+
+    <input type="submit" value="Add Department" class="btn btn-success" />
+</form>
+
+<hr />
+
+<p>
+    <a asp-action="Dept_Index" class="btn btn-primary">Back to Home</a>
+</p>    
+    
+<br />
+
+    @{
+        if (TempData["Message"] != null)
+        {
+            <p style="color:green; font-weight:bold;">
+                @TempData["Message"]
+            </p>
+        }
+    }   
+

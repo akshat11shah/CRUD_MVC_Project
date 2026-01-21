@@ -1,0 +1,79 @@
+﻿@model CRUD_API_APP.Models.User
+
+<h3>Edit User</h3>
+
+<form asp-action="User_Update" method="post">
+    
+
+    <table border="1" cellpadding="5">
+    
+        <tr>
+            <td>Id</td>
+            <td><input asp-for="id" readonly /></td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td><input asp-for="Name" /></td>
+        </tr>
+
+        <tr>
+            <td>Contact</td>
+            <td><input asp-for="Contact" /></td>
+        </tr>
+
+        <tr>
+            <td>Address</td>
+            <td><input asp-for="Address" /></td>
+        </tr>
+
+        <tr>
+            <td>City</td>
+            <td><input asp-for="City" /></td>
+        </tr>
+
+        <tr>
+            <td>State</td>
+            <td><input asp-for="State" /></td>
+        </tr>
+
+        <tr>
+            <td>Country</td>
+            <td><input asp-for="Country" /></td>
+        </tr>
+
+        <tr>
+            <td>Department</td>
+            <td>
+                @Html.DropDownListFor(
+                    model => model.DeptID,
+                    ViewBag.DeptList as SelectList,
+                    "Select Department",
+                    new { @class = "form-control" }
+                )
+            </td> 
+        </tr>
+
+        <tr>
+            <td>Active</td>
+            <td>
+                <input type="radio" asp-for="IsActive" value="true" /> Yes
+                <input type="radio" asp-for="IsActive" value="false" /> No
+            </td>
+        </tr>
+
+        <tr>
+            <td>CreatedOn</td>
+            <td><input asp-for="CreatedOn" readonly/></td>
+        </tr>
+
+        <tr>
+            <td colspan="2"> <input type="submit" value="Update Employee" /> </td>
+        </tr>
+    </table>
+</form>
+<br /><br />
+
+<a asp-controller="User" asp-action="Index">
+    Back to User Page
+</a>
+
